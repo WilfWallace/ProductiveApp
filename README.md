@@ -6,11 +6,15 @@ The goal of this app is to be focused around "you vs you" where you don't compar
 
 I am still in the very early stages of development with much to do, but the basic structure and functionality is starting to form and that excites me.
 
+Errors from the first prototype:
+
+.Can't add goals because need to refresh, CANT REFRESH ON PHONE
+
+.Keyboard that pops up for the adding goal section is numerical, should just be a normal keyboard
+
+.Haptic feedback works, goal is added to all goals page immediately, but is not added to home page
 
 TO DO:
-
--Add notifications
-To remind user to input their progress towards their goals for the day
 
 
 -Fix adding progress delay --good to talk about in interviews?
