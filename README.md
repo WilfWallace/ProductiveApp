@@ -14,7 +14,13 @@ Errors from the first prototype:
 
 TO DO:
 
--Fix adding progress delay --good to talk about in interviews? When progress is added it takes a refresh or two to update on the home page
+-Add notifications
+To remind user to input their progress towards their goals for the day
+
+
+-Fix adding progress delay --good to talk about in interviews?
+When progress is added it takes a refresh or two to update on the home page
+
 
 -Add edit goal button So users can update and increase their goals, few things to think about, Should this turn previous periods where goal has been reached to a different colour? How to implement each way?
 
