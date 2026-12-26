@@ -69,7 +69,7 @@ export default function AddGoalsScreen() {
           style={[styles.input, styles.rowInput]}
           placeholder='Unit'
           placeholderTextColor={colors.textSecondary}
-          keyboardType='numeric'
+          keyboardType='default'
           value={unit}
           onChangeText={setUnit}
         />
@@ -77,7 +77,7 @@ export default function AddGoalsScreen() {
           style={[styles.input, styles.rowInput]}
           placeholder='Per (day/week)'
           placeholderTextColor={colors.textSecondary}
-          keyboardType='numeric'
+          keyboardType='default'
           value={per}
           onChangeText={setPer}
         />
