@@ -24,10 +24,10 @@ export default function ValBox({
   const today = new Date();//gets todays date
   const day = today.getDay(); //Sunday is originally 0 in this, i want it to be 7
   const adjustedDay = (day + 6) % 7;// Adjust day to make Sunday the end of the week and Monday the start
-  const isDay = pos - 14 === adjustedDay; //check if current box is todays date
+  const isDay = pos - 21 === adjustedDay; //check if current box is todays date
 
   const boxDate = new Date();//calculate the date of specific box based on its position in the grid, 
-  boxDate.setDate(today.getDate() + (pos - 14 - adjustedDay)); //with pos 0 being (14+however many days have passed this week) ago
+  boxDate.setDate(today.getDate() + (pos - 21 - adjustedDay)); //with pos 0 being (21+however many days have passed this week) ago
 
   const [progress, setProgress] = useState<Progress[]>([]); //create react state variabble, initialised as empty array 
   //of progress objects, setprogress is function to update state
@@ -93,7 +93,7 @@ const styles = StyleSheet.create({
     borderRadius: 4,
     borderWidth: 0,
     borderColor: 'transparent',
-    padding: 2,
+    padding: '1%',
     width: '5%',
     aspectRatio: 1,
     marginTop: 5,

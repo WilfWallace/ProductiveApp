@@ -71,7 +71,7 @@ export default function AddGoalsScreen() {
         />
         <TextInput
           style={[styles.input, styles.rowInput]}
-          placeholder='Per (day/week/month)'
+          placeholder='Per (day/week)'
           placeholderTextColor={colors.textSecondary}
           keyboardType='numeric'
           value={per}
