@@ -1,56 +1,37 @@
-# Welcome to your Expo app 👋
+This is my productivity tracker app that tracks any goals the user sets.
+For example I would like to go to the gym 4 times a week so I will set that as my goal and the app will track how well I do over time. Every time I go to the gym I will input this into the app and I can see how I am doing this week compared to 4 weeks ago for example.
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+The goal of this is not to make another form of social media where people tend to show off what they are up to, which (in my personal opinion) can create feelings of vanity and jealousy in users. Comparison is the thief of joy after all.
+The goal of this app is to be focused around "you vs you" where you don't compare yourself to others but actually to your past self and try to better yourself without the reward of other people seeing it.
 
-## Get started
+I am still in the very early stages of development with much to do, but the basic structure and functionality is starting to form and that excites me.
 
-1. Install dependencies
 
-   ```bash
-   npm install
-   ```
+TO DO:
+-Add notifications
+To remind user to input their progress towards their goals for the day
 
-2. Start the app
+-Fix adding progress delay --good to talk about in interviews?
+When progress is added it takes a refresh or two to update on the home page
 
-   ```bash
-   npx expo start
-   ```
+-Add edit goal button
+So users can update and increase their goals, few things to think about,
+Should this turn previous periods where goal has been reached to a different colour?
+How to implement each way?
 
-In the output, you'll find options to open the app in a
+-Add calendar section
+So users can see progress over longer periods of time
+I think a touch and hold on home page would be nice, test touch and hold at some point
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+-Add "Are you sure button" to the delete functionality
+So users do not accidently delete goals
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+-Add share button
+So users can share a percentage of how close they were to hitting their goals without sharing their real progress
 
-## Get a fresh project
+-Allow clipboard usage
+For user convenience
 
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+-Allow user to select colour themes
+I think red orange green is basic and slighly ugly to be honest
+Might be quite hard to implement, use of variables and large switch but surely can make neet using functions?
