@@ -1,5 +1,6 @@
 import { addGoal } from '@/storage/goals';
 import { colors, globalStyles } from '@/styles/global';
+import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import {
@@ -10,6 +11,7 @@ import {
   TouchableOpacity,
   View
 } from 'react-native';
+
 export default function AddGoalsScreen() {
   const [name, setName] = useState('');//creates an array name that starts offf empty and updates using setName
   const [goal, setGoal] = useState(''); //creates an array goals that starts offf empty and updates using setGoals
@@ -35,6 +37,8 @@ export default function AddGoalsScreen() {
     setPer('');
 
     Alert.alert('Success', 'Goal added successfully!');
+
+    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
 
     router.push('/');
   };

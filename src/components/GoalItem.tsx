@@ -1,6 +1,7 @@
 import { deleteGoal } from '@/storage/goals';
 import type { Progress } from '@/storage/progress';
 import { colors } from '@/styles/global';
+import * as Haptics from 'expo-haptics';
 import React, { useState } from 'react';
 import {
   Alert,
@@ -33,9 +34,10 @@ export default function GoalItem({
   addProgress,
   onDelete,
 }: GoalItemProps) {
-    const handleLongPress = async () => { { //runs when goal is long pressed, deletes goal
-    console.log('handleLongPress fired');//for debugging purposes
+    const handleDelete = async () => { { //runs when goal is long pressed, deletes goal
+    console.log('handleDelete fired');//for debugging purposes
       await deleteGoal(goalId);
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       onDelete();
     }
   };
@@ -62,7 +64,10 @@ export default function GoalItem({
   //UI made up of a row of values and a form, updated with delete goal functionality, looks nicer
   return (
     <View style={styles.column}>
-      <TouchableOpacity style={styles.container} onLongPress={handleLongPress} delayLongPress={500}>
+      <View style={styles.container}>
+        <TouchableOpacity style={styles.deleteButton} onPress={handleDelete} >
+          <Text style={styles.deleteText}>✕</Text>
+        </TouchableOpacity>
         <Text style={styles.name}>{name}</Text>
         <Text style={styles.goalItems}>
           {goal} {unit}/{per}
@@ -77,7 +82,7 @@ export default function GoalItem({
         <TouchableOpacity style={styles.button} onPress={handleAddProgress}>
           <Text style={styles.buttonText}>Add Progress</Text>
         </TouchableOpacity>
-      </TouchableOpacity>
+      </View>
     </View>
   );
 }
@@ -122,9 +127,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: 24,
   },
+    deleteButton: {
+    position: 'absolute',
+    top: 10,
+    right: 10,
+    padding: 8,
+    zIndex: 1,
+  },
   buttonText: {
     color: colors.background,
     fontSize: 16,
+    fontWeight: 'bold',
+  },
+    deleteText: {
+    color: '#ff4d4d',
+    fontSize: 20,
     fontWeight: 'bold',
   },
 });
