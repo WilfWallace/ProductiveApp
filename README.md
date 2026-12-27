@@ -4,32 +4,66 @@ The goal of this is not to make another form of social media where people tend t
 
 I am still in the very early stages of development with much to do, but the basic structure and functionality is starting to form and that excites me.
 
-Errors from the first prototype:
 
-.Can't add goals because need to refresh, CANT REFRESH ON PHONE
+FIX:
 
 .Keyboard that pops up for the adding goal section is numerical, should just be a normal keyboard
 
 .Haptic feedback works, goal is added to all goals page immediately, but is not added to home page
 
+
+
+To make this app I followed this tutorial for a calorie tracker app, modifying parts where needed: https://github.com/bradtraversy/macrozone/tree/master
+
+Documentation that starts after I have completed tutorial:
+
+Checkpoint one:
+
+Successfully installed working app with EXTREMELY limited functionality onto my phone
+
+##See attatched ss
+
+Problems and their fixes:
+
+.Add goal page is quite ugly because of lack of space for input prompts in boxes
+-Split input boxes up further into rows to see how that looks
+
+.Add goal page validates nearly nothing, only if a name and magnitude has been inputted, needs to validate much more such as if a number was inputted for magnitude, if week or day was inputted for Per
+-Add if statements that give error message if invalid data type is inputted
+
+.When adding progress there was an extremely large delay
+-???
+
+.The keyboards for unit and per are numerical when should be default
+-Chenge the keyboard type for these containers
+
+As the web version does not allow for some functionality to be implemented, I had to test some things on my phone (which took longer).
+
+Things I need to test on my phone:
+
+.Validation, all cases, for add goal
+.Add goal page aesthetic
+.Keyboards are correct in add goal
+
+Checkpoint two:
+Succesfully fixed keyboard and validation issues...
+
+
 TO DO:
 
--Add notifications
-To remind user to input their progress towards their goals for the day
-
+-Add alert when user wants to delete something, to ensure 
 
 -Fix adding progress delay --good to talk about in interviews?
 When progress is added it takes a refresh or two to update on the home page
 
-
 -Add edit goal button So users can update and increase their goals, few things to think about, Should this turn previous periods where goal has been reached to a different colour? How to implement each way?
 
 -Add calendar section So users can see progress over longer periods of time I think a touch and hold on home page would be nice, test touch and hold at some point
-
--Add "Are you sure button" to the delete functionality So users do not accidently delete goals
 
 -Add share button So users can share a percentage of how close they were to hitting their goals without sharing their real progress
 
 -Allow clipboard usage For user convenience
 
 -Allow user to select colour themes I think red orange green is basic and slighly ugly to be honest Might be quite hard to implement, use of variables and large switch but surely can make neet using functions?
+
+-Make the Per a selection, not an input

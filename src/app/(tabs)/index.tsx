@@ -18,7 +18,7 @@ export default function HomeScreen() {
   useFocusEffect( //calls load goals when screen focuses
     useCallback(() => {
       loadGoals();
-    }, []),
+    }, [loadGoals]),
   );
 
   //create nice layed out home screen using goals grid container that gets passed in goals array

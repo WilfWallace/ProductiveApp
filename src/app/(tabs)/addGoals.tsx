@@ -22,7 +22,17 @@ export default function AddGoalsScreen() {
     if (!name || !goal) {
       Alert.alert('Error', 'Please enter a goal name and magnitude.'); //displays message if dont enter goal name and magnitude field
       return;
-    }
+    }//I should check for week and day here
+
+    if (per !== 'day' && per !== 'week' && per !== 'Day' && per !== 'Week') {
+      Alert.alert('Error', 'Please enter day or week for the period.');
+      return;
+    }//needed to validate immediately so user can re-enter values
+
+    if (isNaN(Number(goal))) {
+      Alert.alert('Error', 'Please enter a valid number for the goal magnitude.');
+      return;
+    }//needed to validate immediately so user can re-enter values
 
     await addGoal({ //calls add goal with these paramaters to be written to storage
       name,
@@ -40,7 +50,7 @@ export default function AddGoalsScreen() {
 
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
 
-    router.push('/');
+    router.replace('/');
   };
 
   //UI set up as a form onchangetexts calls set function and onpress calls handleADDGoal function
@@ -56,32 +66,31 @@ export default function AddGoalsScreen() {
         onChangeText={setName}
       />
 
-      <View style={styles.row}>
-        <TextInput
-          style={[styles.input, styles.rowInput]}
-          placeholder='Goal (magnitude)'
-          placeholderTextColor={colors.textSecondary}
-          keyboardType='numeric'
-          value={goal}
-          onChangeText={setGoal}
-        />
-        <TextInput
-          style={[styles.input, styles.rowInput]}
-          placeholder='Unit'
-          placeholderTextColor={colors.textSecondary}
-          keyboardType='default'
-          value={unit}
-          onChangeText={setUnit}
-        />
-        <TextInput
-          style={[styles.input, styles.rowInput]}
-          placeholder='Per (day/week)'
-          placeholderTextColor={colors.textSecondary}
-          keyboardType='default'
-          value={per}
-          onChangeText={setPer}
-        />
-      </View>
+
+      <TextInput
+        style={styles.input}
+        placeholder='Goal magnitude (2, 10, etc)'
+        placeholderTextColor={colors.textSecondary}
+        keyboardType='numeric'
+        value={goal}
+        onChangeText={setGoal}
+      />
+      <TextInput
+        style={styles.input}
+        placeholder='Unit (times, pages, minutes, etc)'
+        placeholderTextColor={colors.textSecondary}
+        keyboardType='default'
+        value={unit}
+        onChangeText={setUnit}
+      />
+      <TextInput
+        style={styles.input}
+        placeholder='Per (day/week)'
+        placeholderTextColor={colors.textSecondary}
+        keyboardType='default'
+        value={per}
+        onChangeText={setPer}
+      />
 
       <TouchableOpacity style={styles.button} onPress={handleAddGoal}>
         <Text style={styles.buttonText}>Add Goal</Text>

@@ -17,7 +17,7 @@ export default function PeriodGrid({ name, goal, goalID, unit, per }: GoalItemPr
   //passes in default red colour, default 0 value, goal id so can locate what the goal is when fetching real values, position in 3 
   //week "calander" so can calculate date and fetch real value to display
   
-  if (per === 'day') {
+  if (per === 'day' || per === 'Day') {
     return (
       <View style={styles.container}>
         <Text style={globalStyles.sectionTitle}>{name} {goal} {unit} per {per}</Text> 
@@ -59,7 +59,7 @@ export default function PeriodGrid({ name, goal, goalID, unit, per }: GoalItemPr
         </View>
       </View>
     );
-  } else if (per === 'week') {
+  } else if (per === 'week' || per === 'Week') {
     return (
       <View style={styles.container}>
         <Text style={globalStyles.sectionTitle}>{name} {goal} {unit} per {per}</Text> 
