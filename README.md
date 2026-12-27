@@ -44,20 +44,42 @@ As the web version does not allow for some functionality to be implemented, I ha
 Things I need to test on my phone:
 
 .Validation, all cases, for add goal
+Works
 .Add goal page aesthetic
+Much better
 .Keyboards are correct in add goal
+Fixed
 .Test properly that progress is updated immediately
+Progress updates immediately
 
 Checkpoint two:
 Succesfully fixed: keyboards, validation issues, progress not updating, add goal aethetic
 
+Problems and their fixes:
+
+.Can't scroll to the bottom of pages ON PHONE to see all content, navigation bar is blocking it, fix using styling
+-Fixed hopefully via adding padding to the bottom of all global containers, this should mean user has extra space to scroll so tabs bar floats on top of empty space
+
+.Can't see the numerical progress on goals
+-Hopefully the quick fix is the boxes are too small, I largely increased the space for numbering in the boxes, hoping that this is the quick fix
+
+Other things I carried out during this iteration:
+-Moved reminder toggle from home screen to the all goals screen
+-Added alert when user wants to delete something, to ensure no accidental deletes
+
+To Test:
+.Numbers appear on phone as expected
+.Can scroll and see all goals
+.Delete alert
+
 
 TO DO:
 
--Add alert when user wants to delete something, to ensure 
+--Fix problems
 
--Fix adding progress delay --good to talk about in interviews?
-When progress is added it takes a refresh or two to update on the home page
+--Research hooks in react
+
+--Make the Per a selection, not an input, I don't know how to do without ruining previous code
 
 -Add edit goal button So users can update and increase their goals, few things to think about, Should this turn previous periods where goal has been reached to a different colour? How to implement each way?
 
@@ -68,7 +90,5 @@ When progress is added it takes a refresh or two to update on the home page
 -Allow clipboard usage For user convenience
 
 -Allow user to select colour themes I think red orange green is basic and slighly ugly to be honest Might be quite hard to implement, use of variables and large switch but surely can make neet using functions?
-
--Make the Per a selection, not an input
 
 -Fix delay by passing progress through from homescreen instead of calling it loads of times in

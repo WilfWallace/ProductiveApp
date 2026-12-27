@@ -98,7 +98,7 @@ const styles = StyleSheet.create({
     borderWidth: 0,
     borderColor: 'transparent',
     padding: '1%',
-    width: '5%',
+    width: '10%',
     aspectRatio: 1,
     marginTop: 5,
     marginBottom: 10,

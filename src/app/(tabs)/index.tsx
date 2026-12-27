@@ -1,5 +1,4 @@
 import GoalsGrid from '@/components/GoalsGrid';
-import ReminderToggle from '@/components/ReminderToggle';
 import { getGoals, Goal } from '@/storage/goals';
 import { globalStyles } from '@/styles/global';
 import { useFocusEffect } from 'expo-router';
@@ -27,7 +26,6 @@ export default function HomeScreen() {
     <ScrollView style={globalStyles.container}>
       <Text style={globalStyles.title}>Productivity</Text>
       <HomeHeader />
-      <ReminderToggle/>
       <GoalsGrid goals={goals} />
     </ScrollView>
   );

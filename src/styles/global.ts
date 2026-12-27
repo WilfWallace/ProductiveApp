@@ -16,6 +16,7 @@ export const globalStyles = StyleSheet.create({
     backgroundColor: colors.background,
     paddingTop: 60,
     paddingHorizontal: 20,
+    paddingBottom: 50,
   },
   title: {
     fontSize: 28,

@@ -1,7 +1,7 @@
 import { Goal } from '@/storage/goals';
 import { addProgress } from '@/storage/progress';
 import { globalStyles } from '@/styles/global';
-import { Text, View } from 'react-native';
+import { Alert, Text, View } from 'react-native';
 import GoalItem from './GoalItem';
 
 type GoalTitleProps = {
@@ -10,6 +10,19 @@ type GoalTitleProps = {
 };
 
 export default function GoalTitle({ goals, onDelete }: GoalTitleProps) {
+
+  const handleDelete = async () => {
+    Alert.alert(
+      "Confirm",
+      "Are you sure you want to delete this goal?",
+      [
+        { text: "Cancel", style: "cancel" },
+        { text: "Delete", style: "destructive", onPress: () => onDelete()}
+      ],
+      { cancelable: true}
+    )
+  }
+
   return (
     <View style={{ marginTop: 30 }}>
       <Text style={globalStyles.sectionTitle}>Goals</Text>
@@ -25,7 +38,7 @@ export default function GoalTitle({ goals, onDelete }: GoalTitleProps) {
             unit={goal.unit}
             per={goal.per}
             addProgress={addProgress}
-            onDelete={onDelete} 
+            onDelete={handleDelete} 
           />
         ))
       )}

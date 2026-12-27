@@ -1,5 +1,5 @@
 import GoalTitle from '@/components/GoalTitle';
-import HomeHeader from '@/components/HomeHeader';
+import ReminderToggle from '@/components/ReminderToggle';
 import { getGoals, Goal } from '@/storage/goals';
 import { globalStyles } from '@/styles/global';
 import { useFocusEffect } from 'expo-router';
@@ -24,7 +24,7 @@ export default function AllGoalsScreen() {
   return (//displays goals using GoalTitle object in nice grid format, takes in goals
     <ScrollView style={globalStyles.container}>
       <Text style={globalStyles.title}>Goals</Text>
-      <HomeHeader />
+      <ReminderToggle/>
       <GoalTitle 
       goals={goals} onDelete={loadGoals}
       />

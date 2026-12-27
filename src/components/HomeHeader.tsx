@@ -17,7 +17,7 @@ export default function HomeHeader() {
 
 const styles = StyleSheet.create({
   date: {
-    fontSize: 14,
+    fontSize: 22,
     color: colors.textSecondary,
     marginTop: 4,
     marginBottom: 30,
