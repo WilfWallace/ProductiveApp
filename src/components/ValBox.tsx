@@ -1,6 +1,8 @@
 import { getProgressFor, Progress } from '@/storage/progress';
-import { useEffect, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+
 
 //what gets passed into this object
 type ValBoxProps = {
@@ -38,9 +40,11 @@ export default function ValBox({
   };
 
 
-  useEffect(() => { //loads progress for specific goal and date automatically
-    loadProgress();
-  }, [goalID]);
+  useFocusEffect(
+    useCallback(() => {
+      loadProgress();
+    }, [goalID])
+  );
 
   let cardColor = color; //initialise box colour
   const displayText = String(progress[0]?.progress ?? value); //display the progress value if it exists, 

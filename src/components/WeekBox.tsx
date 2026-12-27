@@ -1,5 +1,6 @@
 import { getProgressFor } from '@/storage/progress';
-import { useEffect, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 type WeekBoxProps = {
@@ -51,9 +52,11 @@ export default function WeekBox({
     setProgressByDay(results);
   };
 
-  useEffect(() => {
-    loadWeeklyProgress();
-  }, [goalID, pos, boxDateString]);   // FIXED: ensures correct week loads
+  useFocusEffect(
+    useCallback(() => {
+      loadWeeklyProgress();
+    }, [goalID, pos, boxDateString])
+  );
 
   // --- WEEKLY TOTAL ---
   const weeklyTotal = progressByDay.reduce((a, b) => a + b, 0);

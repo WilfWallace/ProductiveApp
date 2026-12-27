@@ -9,13 +9,13 @@ export type Progress = { //defines Progress attributes
 
 const PROGRESS_KEY = 'progress'; //all progress is stored under this key in async storage
 
-type ProgressStore = { //defines nested structure so progress is stored per goal per day
+export type ProgressStore = { //defines nested structure so progress is stored per goal per day
   [goalId: string]: {
     [date: string]: Progress[];
   };
 };
 
-export const getProgress = async (): Promise<ProgressStore> => { //fetching entire store
+export const getProgress = async (): Promise<ProgressStore> => { //fetching entire store --recent edit added export so home screen can access
   const data = await AsyncStorage.getItem(PROGRESS_KEY);//fetches raw json string
   return data ? JSON.parse(data) : {}; //return empty object if no data
 };
@@ -52,8 +52,8 @@ export const addProgress = async ( //accept progress withou id or created at
 
   await AsyncStorage.setItem(PROGRESS_KEY, JSON.stringify(store)); //save to async storage using progresskey and convert to json
 
-  return newProgress; //allows caller to update UI immediately
-};
+  return newProgress; //allows caller (which is GoalTitle) to update UI immediately
+}; //this function works perfectly, when edited to return the updated function, it breaks, why???
 
 // fetch progress for a specific goal + date
 export const getProgressFor = async (

@@ -32,7 +32,9 @@ Problems and their fixes:
 -Add if statements that give error message if invalid data type is inputted
 
 .When adding progress there was an extremely large delay
--???
+-I was using "useEffect" instead of useFocusEffect"
+-Once changed the progress updated immediately
+-I think I should spend some time researching hooks in react
 
 .The keyboards for unit and per are numerical when should be default
 -Chenge the keyboard type for these containers
@@ -44,9 +46,10 @@ Things I need to test on my phone:
 .Validation, all cases, for add goal
 .Add goal page aesthetic
 .Keyboards are correct in add goal
+.Test properly that progress is updated immediately
 
 Checkpoint two:
-Succesfully fixed keyboard and validation issues...
+Succesfully fixed: keyboards, validation issues, progress not updating, add goal aethetic
 
 
 TO DO:
@@ -67,3 +70,5 @@ When progress is added it takes a refresh or two to update on the home page
 -Allow user to select colour themes I think red orange green is basic and slighly ugly to be honest Might be quite hard to implement, use of variables and large switch but surely can make neet using functions?
 
 -Make the Per a selection, not an input
+
+-Fix delay by passing progress through from homescreen instead of calling it loads of times in
