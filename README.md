@@ -64,10 +64,14 @@ Problems and their fixes:
 -Hopefully the quick fix is the boxes are too small, I largely increased the space for numbering in the boxes, hoping that this is the quick fix
 
 Other things I carried out during this iteration:
+
 -Moved reminder toggle from home screen to the all goals screen
+
 -Added alert when user wants to delete something, to ensure no accidental deletes
 
-To Test:
+-Added edit button......
+
+To Test on phone:
 .Numbers appear on phone as expected
 .Can scroll and see all goals
 .Delete alert
@@ -81,7 +85,7 @@ TO DO:
 
 --Make the Per a selection, not an input, I don't know how to do without ruining previous code
 
--Add edit goal button So users can update and increase their goals, few things to think about, Should this turn previous periods where goal has been reached to a different colour? How to implement each way?
+-IN PROGRESS Add edit goal button So users can update and increase their goals, few things to think about, Should this turn previous periods where goal has been reached to a different colour? How to implement each way?
 
 -Add calendar section So users can see progress over longer periods of time I think a touch and hold on home page would be nice, test touch and hold at some point
 

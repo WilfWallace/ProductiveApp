@@ -34,11 +34,19 @@ export default function GoalItem({
   addProgress,
   onDelete,
 }: GoalItemProps) {
-    const handleDelete = async () => { { //runs when goal is long pressed, deletes goal
-    console.log('handleDelete fired');//for debugging purposes
-      await deleteGoal(goalId);
-      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-      onDelete();
+    const handleDelete = () => { { //runs when delete button is pressed, deletes goal
+      Alert.alert('Delete Goal', 'Are you sure you want to delete this goal?', [
+        { text: 'Cancel', style: 'cancel' },
+        {
+        text: 'Delete',
+        style: 'destructive',
+        onPress: async () => {
+          await deleteGoal(goalId);
+          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+          onDelete();
+        },
+      },
+      ])
     }
   };
 
@@ -141,6 +149,18 @@ const styles = StyleSheet.create({
   },
     deleteText: {
     color: '#ff4d4d',
+    fontSize: 20,
+    fontWeight: 'bold',
+  },
+    editButton: {
+    position: 'absolute',
+    top: 10,
+    right: 20,
+    padding: 8,
+    zIndex: 1,
+  },
+    editText: {
+    color: '#4fc3f7',
     fontSize: 20,
     fontWeight: 'bold',
   },
