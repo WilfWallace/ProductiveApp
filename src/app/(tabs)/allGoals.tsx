@@ -22,7 +22,7 @@ export default function AllGoalsScreen() {
   );
 
   return (//displays goals using GoalTitle object in nice grid format, takes in goals
-    <ScrollView style={globalStyles.container}>
+    <ScrollView style={globalStyles.container} contentContainerStyle={{ paddingBottom: 70 }}>
       <Text style={globalStyles.title}>Goals</Text>
       <ReminderToggle/>
       <GoalTitle 

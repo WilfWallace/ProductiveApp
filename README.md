@@ -59,9 +59,12 @@ Problems and their fixes:
 
 .Can't scroll to the bottom of pages ON PHONE to see all content, navigation bar is blocking it, fix using styling
 -Fixed hopefully via adding padding to the bottom of all global containers, this should mean user has extra space to scroll so tabs bar floats on top of empty space
+-Major error in initial atempt of fix, will lok ugly for all containers, instead I researched solutions to this problem and found contentContainerStyle={{ paddingBottom: x }} to fix the problem
+-This worked perfectly
 
 .Can't see the numerical progress on goals
 -Hopefully the quick fix is the boxes are too small, I largely increased the space for numbering in the boxes, hoping that this is the quick fix
+-This did fix problem, mostly, took a few iterations to get right
 
 Other things I carried out during this iteration:
 
@@ -69,12 +72,27 @@ Other things I carried out during this iteration:
 
 -Added alert when user wants to delete something, to ensure no accidental deletes
 
--Added edit button......
-
 To Test on phone:
-.Numbers appear on phone as expected
-.Can scroll and see all goals
-.Delete alert
+.Numbers appear on phone as expected nah
+-After a few attempts this worked
+
+.Can scroll and see all goals nah
+-After a few different ways of approaching problem, this worked
+
+.Delete alert yh this at least works
+-This worked very well
+
+Checkpoint three:
+Succesfully fixed lots of UI issues and confirmation for delete button
+
+Problems and their fixes:
+
+.No spacing inbetween addprogress containers
+-Fixed by adding a grid styling with gaps inbetween containers
+
+Other things carried out during this checkpoint:
+
+EDIT BUTTON??
 
 
 TO DO:
@@ -82,8 +100,6 @@ TO DO:
 --Fix problems
 
 --Research hooks in react
-
---Make the Per a selection, not an input, I don't know how to do without ruining previous code
 
 -IN PROGRESS Add edit goal button So users can update and increase their goals, few things to think about, Should this turn previous periods where goal has been reached to a different colour? How to implement each way?
 
@@ -95,4 +111,25 @@ TO DO:
 
 -Allow user to select colour themes I think red orange green is basic and slighly ugly to be honest Might be quite hard to implement, use of variables and large switch but surely can make neet using functions?
 
--Fix delay by passing progress through from homescreen instead of calling it loads of times in
+-Fix delay by passing progress through from homescreen instead of calling it loads of times in???
+
+--Make the Per a selection, not an input, I don't know how to do without ruining previous code
+
+Hooks:
+Hooks allow you to use different React features from your components. There are built in hooks or you can combine them to create your own.
+
+State hooks:
+Lets components "remember" information like user input. Includes useState, useReducer and useOptimistic
+useState declares a state variable that you can update directly.
+
+Context hooks:
+Lets a component receive information from distant parents without passing it as props.
+
+Ref hooks:
+Refs let a component hold some information that isn't used for rendering. Useful for when you need to work with non-react systems.
+Includes useRef, useImperativeHandle
+
+Effect hooks:
+Effects let a component connect to and synchronize with external systems. This includes dealing with network, browser DOM, animations and other non-React code
+
+Effects are an "escape hatch" from the React paradigm.

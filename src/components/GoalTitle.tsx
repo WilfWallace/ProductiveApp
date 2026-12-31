@@ -1,7 +1,7 @@
 import { Goal } from '@/storage/goals';
 import { addProgress } from '@/storage/progress';
 import { globalStyles } from '@/styles/global';
-import { Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import GoalItem from './GoalItem';
 
 type GoalTitleProps = {
@@ -12,7 +12,7 @@ type GoalTitleProps = {
 export default function GoalTitle({ goals, onDelete }: GoalTitleProps) {
 
   return (
-    <View style={{ marginTop: 30 }}>
+    <View style={styles.grid}>
       <Text style={globalStyles.sectionTitle}>Goals</Text>
       {goals.length === 0 ? (
         <Text style={globalStyles.empty}>No goals logged yet.</Text>
@@ -33,3 +33,12 @@ export default function GoalTitle({ goals, onDelete }: GoalTitleProps) {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  grid: {
+    flexDirection: 'column',
+    flexWrap: 'nowrap',
+    gap: 20,
+    marginTop: 30,
+  },
+});

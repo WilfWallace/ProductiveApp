@@ -101,7 +101,6 @@ const styles = StyleSheet.create({
     backgroundColor: '#16213e',
     borderRadius: 10,
     padding: 16,
-    marginBottom: 10,
   },
   name: {
     fontSize: 16,

@@ -82,7 +82,7 @@ export default function ValBox({
   //display correct value
   //shows box with correct colour and correct border if the box is todays box
   return (
-    <View style={[styles.card, { backgroundColor: cardColor }, {borderColor: isDay ? '#111111' : 'transparent', borderWidth: isDay ? 6 : 0}]}> 
+    <View style={[styles.card, { backgroundColor: cardColor }, {borderColor: isDay ? '#111111' : 'transparent', borderWidth: isDay ? 3 : 0}]}> 
       <Text style={styles.value}>{displayText}</Text> 
     </View>
     );
@@ -97,18 +97,18 @@ const styles = StyleSheet.create({
     borderRadius: 4,
     borderWidth: 0,
     borderColor: 'transparent',
-    padding: '1%',
-    width: '10%',
+    padding: 1,
+    width: '11%',
     aspectRatio: 1,
-    marginTop: 5,
-    marginBottom: 10,
+    marginTop: 2,
+    marginBottom: 5,
     justifyContent: 'center',
     alignItems: 'center',
   },
   value: {
-    fontSize: 28,
+    fontSize: 13,
     fontWeight: 'bold',
     color: '#D0D0D0',
-    marginTop: 4,
+    marginTop: 1,
   },
 });

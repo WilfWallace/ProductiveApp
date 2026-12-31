@@ -23,7 +23,7 @@ export default function HomeScreen() {
 
   //create nice layed out home screen using goals grid container that gets passed in goals array
   return (
-    <ScrollView style={globalStyles.container}>
+    <ScrollView style={globalStyles.container} contentContainerStyle={{ paddingBottom: 70 }}>
       <Text style={globalStyles.title}>Productivity</Text>
       <HomeHeader />
       <GoalsGrid goals={goals} />
